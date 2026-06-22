@@ -256,8 +256,6 @@ async def verify_complaint(complaint_id: int):
     agreeing = [n for n, h in node_hashes.items() if h == our_hash]
     disagreeing = [n for n, h in node_hashes.items() if h != our_hash and h is not None]
 
-    tamper_detected = len(actually_tampered) > 0
-
     quorum_met = len(agreeing) >= QUORUM_REQUIRED
 
     # Step 2 — for disagreeing nodes check if actually tampered
@@ -293,6 +291,8 @@ async def verify_complaint(complaint_id: int):
 
     actually_tampered = [nid for nid, is_tampered in chain_results if is_tampered]
     out_of_sync = [nid for nid, is_tampered in chain_results if not is_tampered]
+
+    tamper_detected = len(actually_tampered) > 0
 
     # Step 3 — verified is based on actual tampering not just disagreement
     actually_compromised = len(actually_tampered) > 0
